@@ -1,0 +1,35 @@
+# 
+.env
+.env.*
+!.env.example
+
+# Runtime data and generated backups
+backups/*
+!backups/.gitkeep
+!backups/.keep
+*.bak
+*.backup
+*.dump
+*.sql
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+# Docker and local runtime artifacts
+docker-compose.override.yml
+.docker/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+#misc
+docs/demo-script.md
