@@ -6,11 +6,15 @@ File ini adalah pusat orkestrasi semua service. Di sini didefinisikan image, por
 
 ## `nginx/default.conf`
 
-File ini mengatur reverse proxy ke Nextcloud. Konfigurasi ini penting agar akses user selalu melalui satu entry point. Selain itu, parameter upload besar dan proxy timeout diperlukan karena Nextcloud sering dipakai untuk upload file ukuran besar.
+File ini mengatur reverse proxy ke Nextcloud dan mengelola jalur aman **HTTPS**. Konfigurasi ini penting agar akses user dienkripsi, serta meneruskan header `X-Forwarded` ke Nextcloud. Selain itu, parameter upload besar dan proxy timeout diperlukan karena Nextcloud sering dipakai untuk upload file ukuran besar.
 
 ## `monitoring/prometheus.yml`
 
-File ini menentukan target scrape Prometheus. Penting karena tanpa target yang benar, Grafana tidak akan punya data untuk divisualisasikan.
+File ini menentukan target scrape Prometheus dan memuat file `alert.rules.yml`. Penting karena tanpa target yang benar, Grafana tidak akan punya data untuk divisualisasikan.
+
+## `monitoring/alert.rules.yml`
+
+File ini mendefinisikan aturan peringatan (Alert Rules) yang dievaluasi Prometheus setiap siklus. Terdapat empat aturan aktif: **InstanceDown**, **HighCPUUsage**, **HighMemoryUsage**, dan **ContainerKilled**. Aturan `ContainerKilled` memanfaatkan data cAdvisor untuk mendeteksi jika ada container `mycloud-` yang mati, dan akan berstatus *Firing* jika kondisi berlangsung lebih dari 1 menit.
 
 ## Grafana datasource provisioning
 

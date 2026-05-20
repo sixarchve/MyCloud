@@ -27,6 +27,16 @@ cAdvisor mengumpulkan metrik container Docker seperti aktivitas container dan st
 - Network traffic
 - Jumlah container aktif
 
+## Sistem Peringatan (Alerts)
+
+Prometheus telah dikonfigurasi dengan `alert.rules.yml` untuk mendeteksi masalah secara otomatis:
+- **InstanceDown**: Peringatan kritis jika ada target/exporter yang tidak bisa dihubungi Prometheus selama lebih dari 1 menit.
+- **HighCPUUsage**: Peringatan jika CPU host di atas 80%.
+- **HighMemoryUsage**: Peringatan jika RAM host hampir penuh (>90%).
+- **ContainerKilled**: Peringatan kritis jika ada container `mycloud-` yang tiba-tiba berhenti atau hilang dari pantauan cAdvisor.
+
+Anda bisa melihat status peringatan aktif di `http://localhost:9090/alerts`.
+
 ## Skenario Demo Monitoring
 
 1. Buka Grafana.

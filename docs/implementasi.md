@@ -21,7 +21,7 @@
    ```bash
    docker compose ps
    ```
-8. Akses Nextcloud melalui browser di `http://localhost`.
+8. Akses Nextcloud melalui browser di `https://localhost` (Abaikan peringatan SSL jika menggunakan cert mandiri).
 9. Akses Grafana di `http://localhost:3000`.
 10. Akses Prometheus di `http://localhost:9090`.
 11. Jalankan healthcheck:

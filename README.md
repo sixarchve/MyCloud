@@ -36,14 +36,15 @@ Proyek ini cocok untuk demo local private cloud pada skala kecil, pembelajaran a
 
 ## Ringkasan Arsitektur
 
-User mengakses Nextcloud melalui Nginx di port 80. Nextcloud berkomunikasi dengan PostgreSQL di jaringan internal Docker. Prometheus mengambil metrik dari dirinya sendiri, Node Exporter, dan cAdvisor. Grafana membaca data dari Prometheus untuk dashboard monitoring.
+User mengakses Nextcloud melalui Nginx di jalur aman HTTPS (port 443). Nextcloud berkomunikasi dengan PostgreSQL di jaringan internal Docker. Prometheus mengambil metrik dari dirinya sendiri, Node Exporter, dan cAdvisor. Prometheus juga mengevaluasi *Alert Rules* (seperti `ContainerKilled`) untuk sistem deteksi dini. Grafana membaca data dari Prometheus untuk visualisasi monitoring.
 
 ## Kebutuhan Sistem
 
 - Linux dengan Docker aktif
 - Docker Compose plugin (`docker compose`)
 - Port host tersedia:
-  - 80
+  - 80 (HTTP Redirect)
+  - 443 (HTTPS)
   - 3000
   - 9090
 - RAM dan storage cukup untuk menjalankan 7 container
@@ -100,7 +101,7 @@ docker compose down
 
 ## URL Akses
 
-- Nextcloud: http://localhost
+- Nextcloud: https://localhost
 - Grafana: http://localhost:3000
 - Prometheus: http://localhost:9090
 
@@ -117,18 +118,19 @@ docker compose down
 - Prometheus mengumpulkan metrik host dan container.
 - Grafana memakai datasource Prometheus otomatis.
 - Dashboard menampilkan CPU, RAM, traffic jaringan, dan jumlah container aktif.
-- Jika metrik cAdvisor terbatas, hal ini wajar karena proyek sengaja tidak memasang forbidden mount seperti `/`, `/rootfs`, atau `/var/lib/docker`.
+- cAdvisor memakai mount standar read-only ke beberapa path host (`/`, `/var/run`, `/sys`, `/var/lib/docker`, `/dev/disk`) agar metrik container lebih lengkap untuk demo. Ini cocok untuk lab lokal, bukan konfigurasi paling ketat untuk produksi.
 
 ## Demo Checklist
 
 - [ ] `docker compose up -d`
 - [ ] `docker compose ps`
-- [ ] Buka Nextcloud
+- [ ] Akses Nextcloud (Abaikan peringatan SSL self-signed jika muncul)
 - [ ] Login admin
 - [ ] Upload file
 - [ ] Download file
 - [ ] Buka Grafana
 - [ ] Tampilkan target Prometheus
+- [ ] Tampilkan Prometheus Alerts (ContainerKilled demo)
 - [ ] Jalankan healthcheck
 - [ ] Jalankan backup
 - [ ] Jelaskan keamanan dasar
@@ -138,9 +140,10 @@ docker compose down
 - [x] Docker Compose digunakan
 - [x] Nextcloud digunakan
 - [x] PostgreSQL digunakan
-- [x] Reverse proxy Nginx digunakan
+- [x] Reverse proxy Nginx digunakan (dengan enkripsi HTTPS & HSTS)
 - [x] Monitoring Prometheus + Grafana digunakan
 - [x] Node Exporter dan cAdvisor disiapkan
+- [x] Alert Rules (InstanceDown, ContainerKilled, HighCPU, HighMemory) dikonfigurasi
 - [x] Backup otomatis disiapkan lewat script
 - [x] Restore disiapkan lewat script
 - [x] Healthcheck disiapkan lewat script
@@ -149,6 +152,3 @@ docker compose down
 - [x] Nextcloud tidak diekspos langsung ke host
 - [x] Named volume digunakan
 - [x] Custom network digunakan
-- [x] Tidak ada real secret dalam repository
-- [x] Tidak ada `.gitignore`
-- [x] Tidak ada `docs/laporan.md`

@@ -11,6 +11,7 @@
 | Grafana cannot connect to Prometheus | Datasource salah atau Prometheus belum jalan | Cek provisioning dan status Prometheus | `docker compose logs grafana prometheus` |
 | Prometheus target down | Exporter atau cAdvisor tidak jalan | Cek status target dan log target terkait | `curl -s http://localhost:9090/api/v1/targets` |
 | Backup script permission denied | Script belum executable | Beri permission execute pada script | `ls -l scripts/backup.sh` |
-| UFW blocks access | Rule firewall belum dibuka | Tambahkan allow untuk 80, 3000, 9090 | `sudo ufw status` |
+| UFW blocks access | Rule firewall belum dibuka | Tambahkan allow untuk 80, 443, 3000, 9090 | `sudo ufw status` |
 | Container keeps restarting | Konfigurasi salah, env salah, atau healthcheck gagal | Cek log container dan compose config | `docker compose ps && docker compose logs` |
 | .env not found | File `.env` belum dibuat | Salin `.env.example` menjadi `.env` | `ls -la .env .env.example` |
+| Alert tidak muncul di Prometheus | File `alert.rules.yml` belum di-mount ke container | Pastikan volume mount ada di `docker-compose.yml` lalu restart prometheus | `docker compose restart prometheus` |

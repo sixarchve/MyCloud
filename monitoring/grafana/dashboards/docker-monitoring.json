@@ -86,8 +86,8 @@
       }
     },
     {
-      "type": "stat",
-      "title": "Running Containers",
+      "type": "gauge",
+      "title": "Running MyCloud Services",
       "gridPos": {
         "h": 8,
         "w": 12,
@@ -96,11 +96,36 @@
       },
       "targets": [
         {
-          "expr": "count(container_last_seen{id=~\"/system.slice/docker-.*\\\\.scope\"})",
-          "legendFormat": "running docker containers",
+          "expr": "count(count by (container_label_com_docker_compose_service) (container_start_time_seconds{container_label_com_docker_compose_project=\"mycloud\",name!=\"\"}))",
+          "legendFormat": "running services",
           "refId": "A"
         }
       ],
+      "options": {
+        "orientation": "horizontal",
+        "showThresholdLabels": true,
+        "showThresholdMarkers": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 7,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 7
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
       "datasource": {
         "type": "prometheus",
         "uid": "Prometheus"
